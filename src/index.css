@@ -1,0 +1,133 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  background: #090620;
+  background: radial-gradient(circle at center, #130b3a 0%, #070417 80%, #03020a 100%);
+  color: #ffffff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Glowing Title styling matching TMDB.jpg */
+.neon-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #bc2eff;
+  text-shadow: 0 0 20px rgba(188, 46, 255, 0.6), 0 0 40px rgba(0, 240, 255, 0.2);
+  margin-bottom: 20px;
+}
+
+/* Shifting gradient boundary wrapper */
+.search-wrapper {
+  position: relative;
+  display: inline-block;
+  padding: 2px;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #00ffff, #ff00aa, #7f00ff, #00ffff);
+  background-size: 300% 300%;
+  animation: glowShift 4s linear infinite;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+}
+
+.search-input {
+  padding: 12px 25px;
+  width: 380px;
+  border-radius: 28px;
+  border: none;
+  background-color: #080518;
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+}
+
+/* Tabs Panel Container */
+.tab-container {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.tab-button {
+  background: rgba(255, 255, 255, 0.03);
+  color: #837cb0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tab-button:hover {
+  color: #fff;
+  background: rgba(188, 46, 255, 0.15);
+  border-color: #bc2eff;
+  box-shadow: 0 0 10px rgba(188, 46, 255, 0.3);
+}
+
+.tab-button.active {
+  color: #00ffff;
+  background: rgba(0, 240, 255, 0.1);
+  border-color: #00ffff;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+}
+
+/* Error Alert Frame matching layout */
+.neon-error-card {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 14px 25px;
+  background-color: rgba(255, 0, 85, 0.05);
+  border: 1px solid #ff0055;
+  border-radius: 12px;
+  color: #ff477e;
+  font-weight: 500;
+  box-shadow: 0 0 15px rgba(255, 0, 85, 0.15);
+}
+
+/* Dark Modal Overlay View */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(4, 2, 12, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+
+.modal-content {
+  background-color: #0b071e;
+  border: 1px solid #bc2eff;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 650px;
+  display: flex;
+  overflow: hidden;
+  box-shadow: 0 0 35px rgba(188, 46, 255, 0.3);
+}
+
+@keyframes glowShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
